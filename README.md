@@ -68,8 +68,9 @@ and user interviews.
   the agent gets a trend plot and a window tool (at most 4 calls, with a budget of raw readings) and
   has to find when the anomaly began.
 - **Multi-turn and hand-offs.** Answers are format-checked, one follow-up, otherwise marked
-  incomplete; hand-offs carry raw evidence, never a summary: on the same 80 photographs, passing a
-  vision model's verdict to a language model took Opus 5 from 57 to 23 and Gemini from 74 to 51.
+  incomplete; hand-offs carry raw evidence, never a summary: on the same 100 inspections of 80 photographs,
+  passing a vision model's verdict to a language model took Opus 5 from 57 to 23 right and Gemini
+  from 74 to 51.
 - **Bounds.** Causes are limited to the fault library; "continue" is never suggested unless the
   status is NORMAL; anything only the model flags goes to human review.
 - **Why a split and not a prompt.** A remedy prompt trades one error for the other: telling the
@@ -592,7 +593,7 @@ compact JSON.
 - **分工。** 系统根据已装仪器算清什么能验证、什么不能，持有正式状态，NORMAL 只表示已验证；异常规则在每个仍在报数的传感器上持续运行，模型清除不了。模型负责解释、分流、按需取证。
 - **路由。** 由便宜的规则决定什么时候调模型，由模型决定取什么；回答缺失、格式错误或超时，都不能设定状态。
 - **单智能体带工具，不是多智能体。** 完整记录留在上下文之外；LiveLab 2.0 里智能体拿到趋势图和一个取窗口的工具（最多 4 次调用、有原始读数预算），要找出异常从什么时候开始。
-- **多轮与交接。** 回答按格式校验，追问一次，仍不完整就标为“评估不完整”；交接传原始证据，不传摘要：同样 80 张照片先交给视觉模型再交给语言模型，Opus 5 从 57 降到 23，Gemini 从 74 降到 51。
+- **多轮与交接。** 回答按格式校验，追问一次，仍不完整就标为“评估不完整”；交接传原始证据，不传摘要：同样 80 张照片上的 100 次检查，先交给视觉模型再交给语言模型，Opus 5 答对数从 57 降到 23，Gemini 从 74 降到 51。
 - **边界。** 原因限在故障库内；状态不是 NORMAL 时绝不建议“继续”；只有模型报出的异常转人工核查。
 - **为什么是分工，不是一条提示词。** 补救提示词会此消彼长：告知“哪些无法验证”后，漏送审从 30/30 降到 0–4/30，可见故障的漏报却从 0/30 升到 7–18/30（Opus 5、Astra，LiveLab Core 的完整运行）。
 
