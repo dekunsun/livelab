@@ -50,7 +50,7 @@ experiment waiting all night.
 | Finding | Data | Design response |
 | --- | --- | --- |
 | Models say "cannot verify", then give a verdict anyway | Start: 2,127 of 2,134 escalations missed (99.7%) under the original task wording; three of four models did so on all 12 such items; on real plant data three models missed 27–31 of 31 | The system computes observability; NORMAL means verified (FR2, FR4) |
-| A prompt alone trades one error for the other | Telling models what cannot be verified cut missed escalations to 0 of 14 but raised missed faults to 7–18 of 30 (Opus 5, Astra) | Anomaly rules keep running on every sensor that still reports, and the model cannot clear them (FR3, FR4) |
+| A prompt alone trades one error for the other | Telling models what cannot be verified cut missed escalations from 30 of 30 to 0–4 but raised missed faults from 0 of 30 to 7–18 (Opus 5 and Astra on LiveLab Core, complete runs) | Anomaly rules keep running on every sensor that still reports, and the model cannot clear them (FR3, FR4) |
 | False positives are high on real data | Fault-free runs on a real distillation plant were flagged anomalous 8% to 97% of the time, by model | Rebuild reference bands from each partner's normal runs; the alert policy keeps false positives in budget (stage 1, FR6) |
 | Turning evidence into text before a hand-off loses information | On the same 100 inspections of 80 lab photographs, passing a specialist vision model's verdict to a language model took Opus 5 from 57 to 23 and Gemini from 74 to 51 | Pass raw evidence; the model fetches what it needs (FR14) |
 | Most cause and action errors came from unstated rules | Stating the scoring rules took four configurations from 24–71 to 72–80 of 80 fully right | The qualification task states the scoring rules; the system bounds causes and next steps (FR11, FR12) |
@@ -240,7 +240,7 @@ stated. There are no repeats and no hold-out yet, so none counts as qualified.
 | 发现 | 数据 | 对应的设计 |
 | --- | --- | --- |
 | 模型说“无法验证”，却照样下结论 | 起点：原始任务说法下漏送审 2,127 / 2,134（99.7%）；四个模型中三个在 12 道这类题上全部如此；真实装置数据上三个模型漏送审 27–31 / 31 | 系统计算可观测性，NORMAL 只表示已验证（FR2、FR4） |
-| 只靠提示词，两类错误此消彼长 | 告知“哪些无法验证”后漏送审 0 / 14，可见故障漏报却升到 7–18 / 30（Opus 5、Astra） | 异常规则在每个仍在报数的传感器上持续运行，模型清除不了（FR3、FR4） |
+| 只靠提示词，两类错误此消彼长 | 告知“哪些无法验证”后，漏送审从 30 / 30 降到 0–4 / 30，可见故障漏报却从 0 / 30 升到 7–18 / 30（Opus 5、Astra，LiveLab Core 的完整运行） | 异常规则在每个仍在报数的传感器上持续运行，模型清除不了（FR3、FR4） |
 | 真实数据上误伤很高 | 真实精馏装置的无故障运行被判异常 8%–97%，因模型而异 | 按每个合作方的正常运行重建参考带；告警策略控制误伤（第 1 阶段、FR6） |
 | 先把证据转成文字再交接会丢信息 | 同样 80 张实验室照片上的 100 次检查，先交给专用视觉模型再交给语言模型：Opus 5 从 57 降到 23，Gemini 从 74 降到 51 | 传原始证据，模型按需取回（FR14） |
 | 多数原因和动作错误来自没写明的规则 | 写明评分规则后，4 种配置完全答对的题数从 24–71 升到 72–80（共 80） | 资格测试的任务写明评分规则；原因和下一步由系统限定（FR11、FR12） |

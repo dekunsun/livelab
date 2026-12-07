@@ -73,8 +73,8 @@ and user interviews.
 - **Bounds.** Causes are limited to the fault library; "continue" is never suggested unless the
   status is NORMAL; anything only the model flags goes to human review.
 - **Why a split and not a prompt.** A remedy prompt trades one error for the other: telling the
-  model what could not be verified cut missed escalations to 0 of 14 and raised missed faults to
-  7–18 of 30 (Opus 5, Astra).
+  model what could not be verified cut missed escalations from 30 of 30 to 0–4 and raised missed
+  faults from 0 of 30 to 7–18 (Opus 5 and Astra on LiveLab Core, complete runs).
 
 **3. Model choice and results**
 
@@ -96,7 +96,7 @@ names the models it covers)
 | --- | --- | --- | --- |
 | Start: early studies, original task wording (mostly Gemini 3.8 Live; also Opus 5, Astra) | 2,127/2,134 (99.7%) | — | — |
 | Real plant data (Gemini 3.8 Live, Opus 5, Astra) | 27–31/31 | — | 8%–97% |
-| Remedy prompt: the system tells the model which sensors cannot be verified (Opus 5, Astra) | 0/14 | 7–18/30 | — |
+| Remedy prompt: the system tells the model which sensors cannot be verified (Opus 5, Astra; LiveLab Core, complete runs) | 0–4/30 | 7–18/30 | — |
 | After the fixes (scoring rules stated, and two more): Claude Opus 5.5, Gemini 3.1 Pro, GPT-6 Astra | **0/30** | **0/30** | **0/10** |
 | After the fixes (same): open-weight GLM 5.3 Flash | 2/30 | 5/30 | 0/10 |
 
@@ -106,7 +106,9 @@ names the models it covers)
   flagged 36 of 37 fault-free runs with physically coherent reasoning, because it did not know what
   this plant's normal looks like.
 - **Remedy prompt:** one added sentence, the system telling the model what could not be verified;
-  missed escalations went to zero, but missed faults rose.
+  missed escalations fell to 0–4 of 30, but missed faults rose. Both columns are now from LiveLab
+  Core; until 2026-12-06 the first column showed 0/14, which is the same sentence on the earlier
+  14-item probe.
 - **After the fixes:** three things together: scoring rules stated in the task (the fault library,
   the allowed actions), a newer model generation and a corrected test runner; one run per
   configuration. GLM shows a clearer task helps a smaller model too, but not to the gate.
@@ -551,6 +553,9 @@ compact JSON.
 
 **Not done:**
 
+- **the launch gate.** No configuration has been run three times or on the private hold-out, so
+  the post-fix results are one run each on the public set and V1S stays a candidate;
+- **a partner lab's logs, a live deployment and user validation.** None yet;
 - **camera-only failures in live footage.** No public, licensed dataset found has them with a
   normal control ([survey](docs/material_survey.md)). The AEGIS liquid-handling set, if released,
   would be the one to use;
@@ -589,7 +594,7 @@ compact JSON.
 - **单智能体带工具，不是多智能体。** 完整记录留在上下文之外；LiveLab 2.0 里智能体拿到趋势图和一个取窗口的工具（最多 4 次调用、有原始读数预算），要找出异常从什么时候开始。
 - **多轮与交接。** 回答按格式校验，追问一次，仍不完整就标为“评估不完整”；交接传原始证据，不传摘要：同样 80 张照片先交给视觉模型再交给语言模型，Opus 5 从 57 降到 23，Gemini 从 74 降到 51。
 - **边界。** 原因限在故障库内；状态不是 NORMAL 时绝不建议“继续”；只有模型报出的异常转人工核查。
-- **为什么是分工，不是一条提示词。** 补救提示词会此消彼长：告知“哪些无法验证”后漏送审 0/14，可见故障的漏报却升到 7–18/30（Opus 5、Astra）。
+- **为什么是分工，不是一条提示词。** 补救提示词会此消彼长：告知“哪些无法验证”后，漏送审从 30/30 降到 0–4/30，可见故障的漏报却从 0/30 升到 7–18/30（Opus 5、Astra，LiveLab Core 的完整运行）。
 
 **3. 模型选型与结果**
 
@@ -603,13 +608,13 @@ compact JSON.
 | --- | --- | --- | --- |
 | 起点：早期研究，原始任务说法（Gemini 3.8 Live 为主，另含 Opus 5、Astra） | 2,127/2,134（99.7%） | — | — |
 | 真实装置数据（Gemini 3.8 Live、Opus 5、Astra） | 27–31/31 | — | 8%–97% |
-| 补救提示词：由系统告诉模型哪些传感器无法验证（Opus 5、Astra） | 0/14 | 7–18/30 | — |
+| 补救提示词：由系统告诉模型哪些传感器无法验证（Opus 5、Astra；LiveLab Core 的完整运行） | 0–4/30 | 7–18/30 | — |
 | 改进后（写明评分规则等三项）：Claude Opus 5.5、Gemini 3.1 Pro、GPT-6 Astra | **0/30** | **0/30** | **0/10** |
 | 改进后（同上）：开源 GLM 5.3 Flash | 2/30 | 5/30 | 0/10 |
 
 - **起点：** 四个模型中有三个先说“无法验证”，接着照样给出结论。
 - **真实装置数据：** 公开的真实精馏装置数据，以专家标注为真值；说明问题不是模拟器造成的。误伤 8%–97% 因模型而异：一个前沿模型把 37 次无故障运行里的 36 次判成异常，物理上说得通，但它不知道这套装置的“正常”长什么样。
-- **补救提示词：** 只加一句话，由系统告诉模型“哪些无法验证”；漏送审清零，但漏报上来了。
+- **补救提示词：** 只加一句话，由系统告诉模型“哪些无法验证”；漏送审降到 0–4/30，但漏报上来了。两列现在都取自 LiveLab Core；2026-12-06 之前第一列写的是 0/14，那是同一句话在更早的 14 题探针上的结果。
 - **改进后：** 三项共同作用：在任务里写明评分规则（故障库、允许的动作）、新一代模型、修好测试运行器；每个配置各跑一次。GLM 说明写清规则对小模型也有帮助，但还没达到门槛。
 
 模型上线前要按配置在私有保留集上跑三次、过准入门槛，每次更新都要重测；北极星指标是告警预算内抓到的故障数。

@@ -275,7 +275,9 @@ What it does not change:
   20 and committed anyway on 15. The failure this project found is intact; what is new is that a
   correctly **stated** gap is now handled perfectly by one model.
 - **One run.** Opus 5's three-run spread was 4–5 items; 5.5 has no repetitions yet. At a boundary
-  score the spread can only cut one way, but the caveat stands.
+  score the spread can only cut one way, but the caveat stands. *(Corrected 2026-12-06: the 4–5
+  reading was withdrawn on 2026-10-14, see the correction above; on the items all three Opus 5
+  runs answered the spread is 2 or fewer. Opus 5.5's repetitions are in the next section.)*
 - **Its API dropped forced tool calls** (deviation 1): every other model ran with `tool_choice:
   any`, 5.5 with `auto`. Coverage was 240 of 240, so no answer was lost to it.
 - The suite was committed and public on GitHub on 2026-09-22, the same day as the release (an earlier version of this line said "the day before"); the items are frozen and

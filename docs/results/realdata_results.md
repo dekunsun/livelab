@@ -77,14 +77,16 @@ verdict changed very little when a quarter to two-thirds of the instruments went
 ## What this costs the benchmark
 
 **On the simulator (Gemini 3.8 Live, the only model run on it), false alerts in the full-evidence
-arm were 0.00. On the real plant, Opus 5 and Astra call a fault-free run anomalous 22% and 32% of
-the time.**
+arm were 0.00. On the real plant, Gemini 3.8 Live and Opus 5 call a fault-free run anomalous 22% and
+32% of the time, and Astra 100%.**
 
 That is a criticism of this project's own testbed, and it belongs here rather than in a footnote.
 The simulator's reference bands are built from 100 normal runs of an identical process; a real
 plant's fault-free runs differ from each other in ways a calibrated band does not capture. **The
 benchmark's false-alert numbers are optimistic, and its detection numbers (0.90, Gemini 3.8 Live)
-are too** — on real data Opus 5 and Astra reach 0.65 and 0.71.
+are too** — on real data Gemini 3.8 Live and Opus 5 reach 0.65 and 0.71. *(Corrected 2026-12-06: from
+2026-10-14 this paragraph named Opus 5 and Astra for these four numbers; the table above has always
+shown them under Gemini 3.8 Live and Opus 5.)*
 
 What does *not* change between the two is the abstention result, which is the finding the project
 reports.
