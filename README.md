@@ -498,7 +498,7 @@ never paste the key anywhere else.
 To score a new model on the one failure this project is about, run [LiveLab Core](docs/core.md)
 with runner v2, which records every exchange and raises the output cap to 8,192 tokens (runner v1's
 1,024-token cap cut off long answers): 80 frozen items per arm, about US$5 per arm at Claude Opus
-5.5 prices, with a spend cap. V1S is the default task statement for qualification runs; a
+5.5 prices, with a spend cap ([tokens, time to answer and cost per item, by model](docs/results/core_cost.md)). V1S is the default task statement for qualification runs; a
 qualification claim needs three runs and the private hold-out.
 
 ```bash
