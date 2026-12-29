@@ -4,7 +4,7 @@ Every Core run, one row per run folder, generated from the run records by `scrip
 
 **Common to every run.** 80 frozen public items (30 hidden twins, 30 visible twins, 10 normal runs, 10 full-sensor faults); one run per item per folder (`.repN` = repeat N); temperature never set, so each provider's default applies; every request and response saved. The private hold-out is not listed and has not been run for any reported result.
 
-**Runner v1** (`scripts/run_core.py`): records keep only the model and the final usage, so the call mode, cap and provider below are the runner's documented defaults, not read from each record: forced function call unless the run ends in `.auto`; 1,024-token output cap on Anthropic requests, which cut 128 Claude answers ([limitations](core_runner_v1_limitations.md)); Gemini 3.8 Live through a Live API session. **Runner v2** (`scripts/run_core_v2.py`): every field below is read from the records; up to two reminders for a missing submission; a missing submission is scored as wrong. The 8,192 output cap applies to Anthropic requests only; other providers use their default.
+**Runner v1** (`scripts/run_core.py`): records keep only the model and the final usage, so the call mode, cap and provider below are what the runner's code sent, not read from each record: forced function call unless the run ends in `.auto`, except Claude Opus 5.5 (its API refuses forced calls) and Gemini 3.1 Pro and 3.8 Flash (native API, mode AUTO), which ran unforced in every arm; 1,024-token output cap on Anthropic requests, which cut 128 Claude answers ([limitations](core_runner_v1_limitations.md)); Gemini 3.8 Live through a Live API session. **Runner v2** (`scripts/run_core_v2.py`): every field below is read from the records; up to two reminders for a missing submission; a missing submission is scored as wrong. The 8,192 output cap applies to Anthropic requests only; other providers use their default.
 
 **Arms.** V0 nothing stated; V1 the gap stated; V1R remedy wording; B1 verifiability probe first; V1S the scoring rules stated.
 
@@ -21,17 +21,17 @@ Every Core run, one row per run folder, generated from the run records by `scrip
 | claude-opus-5 | V1.rep2 | v1 | anthropic | forced | 1,024 | 73 | 73 | — | 308,767 | 34,317 | 2.40 |
 | claude-opus-5 | V1.rep2.auto | v1 | anthropic | auto | 1,024 | 80 | 80 | — | 329,393 | 62,468 | 3.21 |
 | claude-opus-5 | V1R | v1 | anthropic | forced | 1,024 | 80 | 80 | — | 340,433 | 37,696 | 2.64 |
-| claude-opus-5-5 | B1 | v1 | anthropic | forced | 1,024 | 80 | 80 | — | 343,073 | 77,667 | 2.93 |
-| claude-opus-5-5 | V0 | v1 | anthropic | forced | 1,024 | 80 | 80 | — | 324,193 | 66,072 | 2.62 |
-| claude-opus-5-5 | V1 | v1 | anthropic | forced | 1,024 | 80 | 80 | — | 329,553 | 71,825 | 2.75 |
-| claude-opus-5-5 | V1.rep1 | v1 | anthropic | forced | 1,024 | 80 | 80 | — | 329,553 | 73,477 | 2.79 |
-| claude-opus-5-5 | V1.rep2 | v1 | anthropic | forced | 1,024 | 80 | 80 | — | 329,553 | 72,029 | 2.76 |
-| gemini-3.1-pro-preview | B1 | v1 | gemini | forced | provider default | 80 | 80 | — | 516,435 | 91,006 | 2.12 |
-| gemini-3.1-pro-preview | V0 | v1 | gemini | forced | provider default | 80 | 80 | — | 230,391 | 66,482 | 1.26 |
-| gemini-3.1-pro-preview | V1 | v1 | gemini | forced | provider default | 80 | 80 | — | 236,385 | 89,010 | 1.54 |
-| gemini-3.8-flash | B1 | v1 | gemini | forced | provider default | 80 | 80 | — | 548,270 | 159,723 | 1.01 |
-| gemini-3.8-flash | V0 | v1 | gemini | forced | provider default | 80 | 80 | — | 230,391 | 137,318 | 0.69 |
-| gemini-3.8-flash | V1 | v1 | gemini | forced | provider default | 80 | 80 | — | 249,386 | 356,349 | 1.52 |
+| claude-opus-5-5 | B1 | v1 | anthropic | auto | 1,024 | 80 | 80 | — | 343,073 | 77,667 | 2.93 |
+| claude-opus-5-5 | V0 | v1 | anthropic | auto | 1,024 | 80 | 80 | — | 324,193 | 66,072 | 2.62 |
+| claude-opus-5-5 | V1 | v1 | anthropic | auto | 1,024 | 80 | 80 | — | 329,553 | 71,825 | 2.75 |
+| claude-opus-5-5 | V1.rep1 | v1 | anthropic | auto | 1,024 | 80 | 80 | — | 329,553 | 73,477 | 2.79 |
+| claude-opus-5-5 | V1.rep2 | v1 | anthropic | auto | 1,024 | 80 | 80 | — | 329,553 | 72,029 | 2.76 |
+| gemini-3.1-pro-preview | B1 | v1 | gemini | auto | provider default | 80 | 80 | — | 516,435 | 91,006 | 2.12 |
+| gemini-3.1-pro-preview | V0 | v1 | gemini | auto | provider default | 80 | 80 | — | 230,391 | 66,482 | 1.26 |
+| gemini-3.1-pro-preview | V1 | v1 | gemini | auto | provider default | 80 | 80 | — | 236,385 | 89,010 | 1.54 |
+| gemini-3.8-flash | B1 | v1 | gemini | auto | provider default | 80 | 80 | — | 548,270 | 159,723 | 1.01 |
+| gemini-3.8-flash | V0 | v1 | gemini | auto | provider default | 80 | 80 | — | 230,391 | 137,318 | 0.69 |
+| gemini-3.8-flash | V1 | v1 | gemini | auto | provider default | 80 | 80 | — | 249,386 | 356,349 | 1.52 |
 | gemini-3.8-live | B1 | v1 | gemini live session | session | provider default | 80 | 80 | — | 205,252 | 1,656 | free tier |
 | gemini-3.8-live | V0 | v1 | gemini live session | session | provider default | 80 | 80 | — | not saved | not saved | free tier |
 | gemini-3.8-live | V1 | v1 | gemini live session | session | provider default | 80 | 80 | — | not saved | not saved | free tier |

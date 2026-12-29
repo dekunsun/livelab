@@ -1,9 +1,9 @@
 """Write docs/eval_settings.md: how every LiveLab Core run was configured, from the run records.
 
 Runner v2 records carry provider, call mode, output cap and runner. Runner v1 records carry only the model, so
-their settings are the runner's documented defaults (docs/core.md, scripts/run_core.py): forced function call
-unless the folder ends in .auto, a 1,024-token output cap on Anthropic requests, provider from
-scripts/run_probes.PROVIDER. Temperature was never set, so each provider's default applies throughout.
+their settings are read from the code that sent the requests: a forced function call unless the folder ends in
+.auto or livelab/standard_api.py never forces that model (Opus 5.5, whose API refuses it, and every native Gemini
+request), a 1,024-token output cap on Anthropic requests, provider from scripts/run_probes.PROVIDER. Temperature was never set, so each provider's default applies throughout.
 Spend is estimated from the saved token counts at the list prices in scripts/run_core.PRICE.
 
   ./.venv/bin/python scripts/make_eval_settings.py
@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from livelab.standard_api import NO_FORCED_TOOL_CHOICE  # noqa: E402
 from scripts.run_core import PRICE  # noqa: E402
 from scripts.run_probes import PROVIDER  # noqa: E402
 
@@ -42,6 +43,15 @@ def tokens(recs, v2):
     return tin, tout
 
 
+def v1_call(model, arm, provider):
+    """The folder name alone is not enough: build_request sends "auto" for these whatever was asked."""
+    if "live" in model:
+        return "session"
+    if arm.endswith(".auto") or model in NO_FORCED_TOOL_CHOICE or provider == "gemini":
+        return "auto"
+    return "forced"
+
+
 def row(run, v2):
     recs = [json.loads(p.read_text()) for p in sorted(run.glob("*.json"))]
     model = recs[0]["model"]
@@ -56,7 +66,7 @@ def row(run, v2):
         reminded = sum(bool(r["submission"].get("reminders_before")) for r in recs)
     else:
         provider = PROVIDER.get(model, "gemini live session" if "live" in model else "?")
-        call = "auto" if arm.endswith(".auto") else ("session" if "live" in model else "forced")
+        call = v1_call(model, arm, provider)
         cap = "1,024" if provider == "anthropic" else "provider default"
         valid = sum(any(c["name"] == "report_assessment" for c in r.get("calls", [])) for r in recs)
         reminded = None
@@ -81,8 +91,9 @@ def main():
              "provider's default applies; every request and response saved. The private hold-out is not listed and "
              "has not been run for any reported result.", "",
              "**Runner v1** (`scripts/run_core.py`): records keep only the model and the final usage, so the call "
-             "mode, cap and provider below are the runner's documented defaults, not read from each record: forced "
-             "function call unless the run ends in `.auto`; 1,024-token output cap on Anthropic requests, which cut "
+             "mode, cap and provider below are what the runner's code sent, not read from each record: forced "
+             "function call unless the run ends in `.auto`, except Claude Opus 5.5 (its API refuses forced calls) and "
+             "Gemini 3.1 Pro and 3.8 Flash (native API, mode AUTO), which ran unforced in every arm; 1,024-token output cap on Anthropic requests, which cut "
              "128 Claude answers ([limitations](core_runner_v1_limitations.md)); Gemini 3.8 Live through a Live API "
              "session. **Runner v2** (`scripts/run_core_v2.py`): every field below is read from the records; up to "
              "two reminders for a missing submission; a missing submission is scored as wrong. The 8,192 output cap "

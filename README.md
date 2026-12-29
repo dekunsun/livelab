@@ -12,7 +12,7 @@ Work in progress · 2026 · MIT
 
 <img src="docs/figures/hero.png" width="760" alt="Missed escalations and missed faults, of 30, for four models across three task statements">
 
-<sub>LiveLab Core, the four models run with the scoring rules stated. With nothing stated (V0), every model gives a verdict on all 30 items where only "cannot verify" is right. Stating the gap (V1) removes that error and, for two models, makes them drop faults the remaining sensors show. Stating the scoring rules (V1S) brings both errors inside the gate (green band) for three models, one run each. Generated from the run records by <code>scripts/plot_hero.py</code>.</sub>
+<sub>LiveLab Core, the four models run with the scoring rules stated. With nothing stated (V0), the three models run give a verdict on all 30 items where only "cannot verify" is right; GLM 5.3 Flash has no V0 run. Stating the gap (V1) removes that error for those three and leaves GLM 5.3 Flash ruling on 19; for GPT-6 Astra and GLM 5.3 Flash it creates the other error, dropping faults the remaining sensors show. Stating the scoring rules (V1S) brings both errors inside the gate (green band) for three models, one run each. Generated from the run records by <code>scripts/plot_hero.py</code>.</sub>
 
 </div>
 
